@@ -153,7 +153,7 @@ Build on the existing DataModel and editor APIs.
 - `src/assistant/project_scan.rs`: bounded, read-only DataModel inventory with tests for hierarchy counts, scripts, remotes, UI roots, asset classes, duplicate sibling names, and detail truncation.
 - A read-only `scan_project` tool exposed to the built-in Assistant and BYOK model providers.
 
-**Intentionally unchanged:** Rust crate/package names, Android package identifier, JNI symbols, legacy internal environment variables, asset filenames, and engine behavior. The current icon artwork is still legacy artwork and needs a PiStudio-specific asset pass before a branded release.
+**Intentionally unchanged:** Rust crate/package names, Android package identifier, JNI symbols, legacy internal environment variables, asset filenames, and engine behavior. A PiStudio SVG mark and generated Android launcher icon sizes are now in place; the remaining desktop icon assets will be migrated in a separate pass.
 
 **Next:** run the workspace/wasm checks in CI, fix any failures, then extend the scanner with script metadata and dependency indexing. Do not globally rename Rust identifiers or change engine behavior.
 
