@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Generate PiStudio launcher PNGs using only Python's standard library."""
-import math, os, struct, sys, zlib
+import os, struct, sys, zlib
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "target/android/pistudio-icons"
 os.makedirs(OUT, exist_ok=True)
@@ -62,7 +62,7 @@ def render(size):
     png+=chunk(b"IDAT",zlib.compress(raw,9))+chunk(b"IEND",b"")
     return png
 
-for s in (48,64,128,256,512):
+for s in (48,64,128,256):
     with open(os.path.join(OUT,f"pistudio-{s}.png"),"wb") as f:
         f.write(render(s))
 print(f"Generated PiStudio icons in {OUT}")
