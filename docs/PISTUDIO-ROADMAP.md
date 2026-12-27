@@ -1,6 +1,6 @@
 # PiStudio — Product Architecture & Development Roadmap
 
-> PiStudio is the product name for this fork. The existing Rustudio engine and workspace are the foundation; this roadmap extends them rather than replacing them.
+> PiStudio is the product name for this fork. The existing upstream engine and workspace are the foundation; this roadmap extends them rather than replacing them.
 >
 > This repository is a GPL-3.0 derivative. Preserve upstream copyright/license notices, document PiStudio modifications, and do not imply Roblox endorsement.
 
@@ -27,7 +27,7 @@
 
 ### 1. PiStudio product shell
 
-- Replace user-facing Rustudio identity with PiStudio in a controlled branding pass: app title, start page, web title/manifest, About screen, visible labels, icons, and docs.
+- Replace user-facing legacy identity with PiStudio in a controlled branding pass: app title, start page, web title/manifest, About screen, visible labels, icons, and docs.
 - Keep internal Rust crate/package identifiers stable initially. Renaming crates, binary names, data directories, update channels, or protocol identifiers is a separate migration with compatibility tests.
 - Preserve attribution and GPL notices. Add a clear "PiStudio modifications" section.
 
@@ -107,7 +107,7 @@ Build on the existing DataModel and editor APIs.
 
 ### Phase 1 — PiStudio identity and architecture foundation
 - Add this roadmap and a visible feature/compatibility matrix.
-- Audit every user-facing Rustudio string and asset; prepare a controlled PiStudio branding patch.
+- Audit every user-facing legacy product-name string and asset; prepare a controlled PiStudio branding patch.
 - Keep internal identifiers unchanged in this phase.
 - Add tests for product title, web manifest/title, and branding resources where applicable.
 - Confirm the web build and native checks remain unchanged.
@@ -149,11 +149,11 @@ Build on the existing DataModel and editor APIs.
 **Started on `pistudio/phase-01-foundation`.** The first implementation now includes:
 
 - PiStudio product identity in the README, browser document title, web app manifest, web editor header, native window default title, and Android/iOS display labels.
-- A fork notice that preserves upstream Rustudio attribution, GPL-3.0 licensing, and the distinction from the official upstream project.
+- A fork notice that preserves upstream copyright attribution, GPL-3.0 licensing, and the distinction from the upstream project.
 - `src/assistant/project_scan.rs`: bounded, read-only DataModel inventory with tests for hierarchy counts, scripts, remotes, UI roots, asset classes, duplicate sibling names, and detail truncation.
 - A read-only `scan_project` tool exposed to the built-in Assistant and BYOK model providers.
 
-**Intentionally unchanged:** Rust crate/package names, Android/iOS bundle identifiers, JNI symbols, Rustudio internal environment variables, asset filenames, and engine behavior. The current icon artwork is still upstream artwork and needs a PiStudio-specific asset pass before a branded release.
+**Intentionally unchanged:** Rust crate/package names, Android package identifier, JNI symbols, legacy internal environment variables, asset filenames, and engine behavior. The current icon artwork is still legacy artwork and needs a PiStudio-specific asset pass before a branded release.
 
 **Next:** run the workspace/wasm checks in CI, fix any failures, then extend the scanner with script metadata and dependency indexing. Do not globally rename Rust identifiers or change engine behavior.
 
