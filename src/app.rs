@@ -1044,7 +1044,7 @@ impl RustudioApp {
         });
         ed.init_native_plugin_suite();
         ed.info(format!(
-            "rustudio {} ready. Reflection database has {} classes.",
+            "PiStudio {} ready. Reflection database has {} classes.",
             env!("CARGO_PKG_VERSION"),
             doc::db().classes.len()
         ));
@@ -4166,12 +4166,12 @@ impl Editor {
     pub fn note_os_clipboard(&self, ctx: &egui::Context) {
         if self.terrain_region_owns_edit() {
             if self.terrain_ed.clipboard.is_some() && self.harness.selftest.is_none() {
-                ctx.copy_text("rustudio: terrain region copied".to_string());
+                ctx.copy_text("PiStudio: terrain region copied".to_string());
             }
             return;
         }
         if !self.clipboard_in_os && self.clipboard.is_some() && self.harness.selftest.is_none() {
-            ctx.copy_text(format!("rustudio: {} object(s) copied", self.game.doc.selection.len()));
+            ctx.copy_text(format!("PiStudio: {} object(s) copied", self.game.doc.selection.len()));
         }
     }
 
@@ -5428,7 +5428,7 @@ impl RustudioApp {
     fn panel_windows(&mut self, ctx: &egui::Context, windows: &[(String, String)], dock_rect: egui::Rect) {
         // Single-viewport platforms (Web / iOS / Android) cannot open native OS
         // windows — `show_viewport_immediate` falls back to an embedded egui
-        // Window with a duplicate outer title bar ("Panel — rustudio") around
+        // Window with a duplicate outer title bar ("Panel — PiStudio") around
         // the DockArea's own tab bar. Migrate any persisted/restored `popped`
         // windows into native floating DockArea surfaces and clear `Home::Window`
         // entries so saved layouts never resurrect duplicate title bars.
@@ -5550,7 +5550,7 @@ impl RustudioApp {
                 }
                 Err(_) => {
                     w.fails += 1;
-                    eprintln!("rustudio: panel window {} could not be shown ({} frames)", w.key, w.fails);
+                    eprintln!("PiStudio: panel window {} could not be shown ({} frames)", w.key, w.fails);
                     ctx.request_repaint();
                     w.fails >= rustudio_core::mech::PANEL_WINDOW_MAX_FAILS
                 }
@@ -8896,12 +8896,12 @@ mod insert_gui_tests {
         );
         let ed = &mut app.ed;
         ed.new_place();
-        assert_eq!(ed.place_caption(""), "Baseplate - Rustudio");
+        assert_eq!(ed.place_caption(""), "Baseplate - PiStudio");
         let ws = ed.game.doc.workspace().unwrap();
         ed.game.doc.insert(ws, InstanceBuilder::new("Part"));
-        assert_eq!(ed.place_caption(""), "• Baseplate - Rustudio");
+        assert_eq!(ed.place_caption(""), "• Baseplate - PiStudio");
         ed.game.doc.mark_saved_at(ed.game.doc.place_revision);
-        assert_eq!(ed.place_caption(""), "Baseplate - Rustudio");
+        assert_eq!(ed.place_caption(""), "Baseplate - PiStudio");
     }
 
     #[test]
