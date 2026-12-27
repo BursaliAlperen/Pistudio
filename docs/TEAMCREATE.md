@@ -1,6 +1,6 @@
 # Team Create
 
-Rustudio includes a Team Create client (`crates/rustudio-net`) for opening and collaborating on live Roblox cloud places with a signed-in Roblox account.
+PiStudio includes a Team Create client (`crates/rustudio-net`) for opening and collaborating on live Roblox cloud places with a signed-in Roblox account.
 
 ## Overview
 
