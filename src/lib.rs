@@ -94,6 +94,8 @@ pub mod live_scripting;
 pub mod live_sync;
 pub mod mcp;
 pub mod assistant;
+/// Read-only project inventory used by PiStudio's AI project understanding.
+pub mod project_scan;
 pub mod generator_panel;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod file_sync;
