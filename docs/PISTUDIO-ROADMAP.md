@@ -10,7 +10,7 @@
 2. Make PiStudio's AI understand the complete open place and its systems before changing anything.
 3. Turn every user request into an evolving project plan, not a disconnected one-shot code response.
 4. Connect Gemini and OpenAI-compatible providers directly through BYOK APIs. Normal AI use must not require an external MCP client/server.
-5. Make the browser/mobile workflow usable on Android tablets with limited memory and no desktop build machine.
+5. Make the Android-tablet and browser workflow usable on Android tablets with limited memory and no desktop build machine.
 6. Validate changes with focused tests, editor self-tests, Play runs, screenshots, and rollback.
 
 ## Existing capabilities discovered in this repository
@@ -140,7 +140,7 @@ Build on the existing DataModel and editor APIs.
 - Test on a low-memory Android device and mobile browser.
 
 ### Phase 8 — Release and maintenance
-- Build reproducible web/mobile artifacts through CI.
+- Build reproducible web and Android artifacts through CI.
 - Maintain upstream sync notes and a documented patch series.
 - Publish only after license, security, regression, and performance checks.
 
@@ -148,7 +148,7 @@ Build on the existing DataModel and editor APIs.
 
 **Started on `pistudio/phase-01-foundation`.** The first implementation now includes:
 
-- PiStudio product identity in the README, browser document title, web app manifest, web editor header, native window default title, and Android/iOS display labels.
+- PiStudio product identity in the README, browser document title, web app manifest, web editor header, native window default title, and Android display label.
 - A fork notice that preserves upstream copyright attribution, GPL-3.0 licensing, and the distinction from the upstream project.
 - `src/assistant/project_scan.rs`: bounded, read-only DataModel inventory with tests for hierarchy counts, scripts, remotes, UI roots, asset classes, duplicate sibling names, and detail truncation.
 - A read-only `scan_project` tool exposed to the built-in Assistant and BYOK model providers.
