@@ -53,4 +53,4 @@ Other Android ABIs can be selected with `--arm32`, `--x86_64`, or `--universal`.
 - [Engine gaps](docs/ENGINE-GAPS.md)
 - [Credits and upstream notices](CREDITS.md)
 
-PiStudio is under active development. Android is the first mobile delivery target; there is no iOS app target.
+PiStudio is under active development. Android is the only native mobile delivery target.
