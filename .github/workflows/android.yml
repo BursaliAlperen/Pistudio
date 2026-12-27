@@ -1,4 +1,4 @@
-name: Android APK
+name: PiStudio Android APK
 
 # Build the PiStudio ARM64 APK for the first development branch, plus manual ABI builds.
 on:
