@@ -1,4 +1,4 @@
-//! rustudio: a native editor for Roblox place and model files.
+//! PiStudio: a native editor for Roblox place and model files.
 //!
 //! This crate is the studio: the editor (`app::Editor`), its panels and
 //! viewport, the plugin host and plugin API, the toolbox, the self-test and
