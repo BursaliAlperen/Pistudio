@@ -91,5 +91,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: PiStudio-android-${{ inputs.abi || 'arm64-v8a' }}
-          path: target/android/rustudio-*-${{ inputs.abi }}.apk
+          path: target/android/PiStudio-*-${{ inputs.abi || 'arm64-v8a' }}.apk
           retention-days: 14
