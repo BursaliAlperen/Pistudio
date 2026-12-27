@@ -134,7 +134,7 @@ pub fn byok_tool_definitions(plan_mode: bool, has_roblox_session: bool) -> Vec<T
     // Add Assistant-native helpers that aren't in MCP (multi_edit, planning, ask_questions, Creator Store).
     for extra in tool_definitions(plan_mode) {
         let include = match extra.name.as_str() {
-            "multi_edit" | "update_plan" | "complete_todo_items" | "finalize_plan" | "ask_questions"
+            "multi_edit" | "update_plan" | "complete_todo_items" | "finalize_plan" | "ask_questions" | "scan_project"
             | super::skills::TOOL_NAME => true,
             "search_asset"
             | "insert_asset"
@@ -162,6 +162,20 @@ pub fn tool_definitions(plan_mode: bool) -> Vec<ToolDefinition> {
             input_schema: json!({
                 "type": "object",
                 "properties": {},
+                "required": []
+            }),
+        },
+        ToolDefinition {
+            name: "scan_project".into(),
+            description: "Run a read-only structural scan of the open Edit DataModel. Returns total instances, top-level services, class counts, script paths, remotes, UI roots, asset instances, and duplicate sibling-name counts. Does not modify the place or execute scripts.".into(),
+            input_schema: json!({
+                "type": "object",
+                "properties": {
+                    "max_script_paths": {
+                        "type": "integer",
+                        "description": "Maximum number of script paths to include (default 40, maximum 500). Counts remain complete."
+                    }
+                },
                 "required": []
             }),
         },
@@ -498,6 +512,7 @@ pub fn build_studio_context_reminder(ed: &Editor) -> String {
 pub(crate) fn execute_tool(ed: &mut Editor, ctx: &egui::Context, name: &str, args: &J) -> ToolExec {
     match name {
         "get_studio_state" => exec_get_studio_state(ed),
+        "scan_project" => exec_scan_project(ed, args),
         "search_game_tree" => exec_search_game_tree(&ed.game.doc, args),
         "inspect_instance" => exec_inspect_instance(ed, ctx, args),
         "script_read" => exec_script_read(ed, ctx, args),
@@ -612,6 +627,19 @@ fn exec_get_studio_state(ed: &Editor) -> ToolExec {
         "instanceCount": ed.game.doc.dom.len(),
         "selection": selection,
     }))
+}
+
+fn exec_scan_project(ed: &Editor, args: &J) -> ToolExec {
+    let max_script_paths = args
+        .get("max_script_paths")
+        .and_then(J::as_u64)
+        .unwrap_or(40)
+        .min(500) as usize;
+    let summary = crate::project_scan::scan_document(&ed.game.doc, max_script_paths);
+    match serde_json::to_value(summary) {
+        Ok(value) => ToolExec::ok_json(&value),
+        Err(error) => ToolExec::err(format!("Could not serialize project scan: {error}")),
+    }
 }
 
 fn exec_search_game_tree(doc: &Document, args: &J) -> ToolExec {
