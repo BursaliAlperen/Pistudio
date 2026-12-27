@@ -1,9 +1,9 @@
 # PiStudio Web
 
-PiStudio Web compiles to `wasm32-unknown-unknown` (WebGPU / WebGL2) and runs in desktop and mobile browsers, including iOS Safari and Android Chrome.
+PiStudio Web compiles to `wasm32-unknown-unknown` (WebGPU / WebGL2) and runs in desktop and Android browsers.
 
 - **Hosted instance:** <https://web.rustudio.org>
-- **Self-hosted release:** download `rustudio-web.tar.gz` from [GitHub Releases](https://github.com/rustudio-org/rustudio/releases)
+- **Self-hosted release:** download `rustudio-web.tar.gz` from [GitHub Releases](https://github.com/BursaliAlperen/Pistudio/releases)
 
 ## Quick Start (Self-Hosting from Release)
 
