@@ -635,7 +635,7 @@ fn exec_scan_project(ed: &Editor, args: &J) -> ToolExec {
         .and_then(J::as_u64)
         .unwrap_or(40)
         .min(500) as usize;
-    let summary = crate::project_scan::scan_document(&ed.game.doc, max_script_paths);
+    let summary = crate::assistant::project_scan::scan_document(&ed.game.doc, max_script_paths);
     match serde_json::to_value(summary) {
         Ok(value) => ToolExec::ok_json(&value),
         Err(error) => ToolExec::err(format!("Could not serialize project scan: {error}")),
