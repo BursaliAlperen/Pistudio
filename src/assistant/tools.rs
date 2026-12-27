@@ -2,7 +2,7 @@
 //!
 //! Uses Roblox Studio's official Assistant tool names and argument schemas so
 //! Roblox's server-managed `/v1/system-prompt` and LLM gateway work with full
-//! accuracy, while delegating scene/Luau/play/capture work to Rustudio's
+//! accuracy, while delegating scene/Luau/play/capture work to PiStudio's
 //! existing editor & MCP engine (`src/mcp/exec.rs`).
 
 use std::collections::BTreeMap;
