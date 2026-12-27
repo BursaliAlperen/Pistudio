@@ -169,7 +169,7 @@ pair in `checks/ui/side-output.png`.
 Captured: Studio 0.748's simulator bar, its dropdowns for every form,
 the frames of all 30 framed devices, the scaling, network, performance
 and touch popovers, Calibrate and Manage devices. Studio's frame images and icons are
-Roblox's art: Rustudio draws its own frames from measurements and uses
+Roblox's art: PiStudio draws its own frames from measurements and uses
 Tabler icons (one drawn icon: the virtual controller).
 
 | Item | Studio | rustudio | Status |
@@ -179,17 +179,17 @@ Tabler icons (one drawn icon: the virtual controller).
 | Device dropdown | the form's devices under Flagship / Mid-range / Entry level / Other (Desktop computer, Console, Headset), A to Z, the size in a chip, a tick on the current one, names cut with "…", then Manage devices; the pill turns light while open | the same | done |
 | Dropdown wheel cycling | behind a Studio flag (DeviceSimulatorWheelCycleDevice), not on by default | — | not in this Studio by default (flagged) |
 | Form buttons | switch to that form's last device | the same; first time: iPhone 14, Current device, Xbox One, Meta Quest 3 (estimate) | done |
-| Frames | per-device art: home-button iPhones, notch, Dynamic Island, teardrop and punch-hole Androids, tablets; none for the TV, desktops, consoles, headsets | Rustudio's own frames drawn from each device's measured bezel, corners, cut-out, side buttons and bezel features; the same devices without one | done |
+| Frames | per-device art: home-button iPhones, notch, Dynamic Island, teardrop and punch-hole Androids, tablets; none for the TV, desktops, consoles, headsets | PiStudio's own frames drawn from each device's measured bezel, corners, cut-out, side buttons and bezel features; the same devices without one | done |
 | Letterbox | #202227 round the device, a scroll bar track at the right | the same | done |
 | Display scaling | Physical size, Actual resolution, Fit to window (default), Calibrate physical scaling; a device bigger than the view scrolls | the same (vertical scroll bar, wheel over the letterbox) | done |
-| Calibrate physical scaling | a separate dialog: Studio's text, a card between dashed guides, a slider (80–250 DPI), Accept / Cancel | an in-window dialog with the same text, card and range; Rustudio's own card picture | partial: in-window dialog, as Studio Settings |
+| Calibrate physical scaling | a separate dialog: Studio's text, a card between dashed guides, a slider (80–250 DPI), Accept / Cancel | an in-window dialog with the same text, card and range; PiStudio's own card picture | partial: in-window dialog, as Studio Settings |
 | Manage devices | a separate window titled "RobloxStudio": tabs Mobile / Desktop / Console / Headset; Custom (+) and Standard (+) lists; Name, Platform, Display, Performance (Memory options per form + Custom), Keyboard settings; Apply / Cancel / Duplicate; Studio's validation messages | an in-window dialog with the same parts, names and messages; custom devices are kept in ~/.config/rustudio/devices.json | partial: in-window dialog, as Studio Settings |
-| LAN and Q## popovers | network and performance simulation | the same popovers, every control greyed (Rustudio simulates neither) | done (greyed) |
+| LAN and Q## popovers | network and performance simulation | the same popovers, every control greyed (PiStudio simulates neither) | done (greyed) |
 | Mouse as a finger | on a phone or tablet in Play the left button is a finger (Touch input, taps, pans, swipes, long presses), hover does nothing, no right button or wheel, the cursor is never locked | the same; Mouse.Button1Down / Up still fire (measured) | done |
-| Pinch, rotate, two-finger pan | LeftAlt + drag: a second finger mirrored about the screen's centre; LeftAlt + LeftShift + drag: two fingers move together; a disc per finger while Alt is held | the same rules and numbers; Rustudio's own disc | done |
+| Pinch, rotate, two-finger pan | LeftAlt + drag: a second finger mirrored about the screen's centre; LeftAlt + LeftShift + drag: two fingers move together; a disc per finger while Alt is held | the same rules and numbers; PiStudio's own disc | done |
 | Touch controls popover | "While playtesting:", "Pinch + rotate: LeftAlt + Drag", "Two-finger pan: LeftAlt + LeftShift + Drag" | the same | done |
 | Mock Android back button | dim while editing; in Play opens Roblox's in-game menu (MenuOpened, no key event) | the same (SettingsHub with Roblox's CoreScripts) | done |
 | A key or a click on a device without them | turns its keyboard and mouse on until the next touch (Changed for Mouse / KeyboardEnabled only the first time); LeftAlt for a pinch counts, so PreferredInput is KeyboardAndMouse until the fingers come down | the same | done |
 | Virtual controller | the bar button opens the Controller Emulator panel (Test > Controller Emulator too); open, keys drive Gamepad1 | the bar button opens and closes the panel; closing its tab turns it off | done |
-| Controller Emulator panel | a layout dropdown (Generic Gamepad, Xbox; Xbox on consoles), Edit mappings, a gamepad drawing with each key by the part it drives | the same dropdown, Edit mappings greyed (the map is fixed), Rustudio's own drawing with Studio's key placement (no maker's logo on the Xbox layout) | partial: Edit mappings greyed |
-| VR controllers (headsets) | a Quest3 layout with VR controller options (Move and rotate, Headset / Left / Right Controller, Translation sensitivity) | the options shown greyed (Rustudio has no VR); the gamepad map still works | greyed |
+| Controller Emulator panel | a layout dropdown (Generic Gamepad, Xbox; Xbox on consoles), Edit mappings, a gamepad drawing with each key by the part it drives | the same dropdown, Edit mappings greyed (the map is fixed), PiStudio's own drawing with Studio's key placement (no maker's logo on the Xbox layout) | partial: Edit mappings greyed |
+| VR controllers (headsets) | a Quest3 layout with VR controller options (Move and rotate, Headset / Left / Right Controller, Translation sensitivity) | the options shown greyed (PiStudio has no VR); the gamepad map still works | greyed |
