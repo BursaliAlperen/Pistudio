@@ -146,7 +146,16 @@ Build on the existing DataModel and editor APIs.
 
 ## First implementation slice
 
-The first code slice after this roadmap is **PiStudio identity audit + read-only Project Scanner design**. Do not globally rename Rust identifiers or change engine behavior. First inventory visible brand strings and map the existing DataModel traversal APIs; then implement the scanner behind tests with no mutations.
+**Started on `pistudio/phase-01-foundation`.** The first implementation now includes:
+
+- PiStudio product identity in the README, browser document title, web app manifest, web editor header, native window default title, and Android/iOS display labels.
+- A fork notice that preserves upstream Rustudio attribution, GPL-3.0 licensing, and the distinction from the official upstream project.
+- `src/assistant/project_scan.rs`: bounded, read-only DataModel inventory with tests for hierarchy counts, scripts, remotes, UI roots, asset classes, duplicate sibling names, and detail truncation.
+- A read-only `scan_project` tool exposed to the built-in Assistant and BYOK model providers.
+
+**Intentionally unchanged:** Rust crate/package names, Android/iOS bundle identifiers, JNI symbols, Rustudio internal environment variables, asset filenames, and engine behavior. The current icon artwork is still upstream artwork and needs a PiStudio-specific asset pass before a branded release.
+
+**Next:** run the workspace/wasm checks in CI, fix any failures, then extend the scanner with script metadata and dependency indexing. Do not globally rename Rust identifiers or change engine behavior.
 
 ## Definition of done for every phase
 
