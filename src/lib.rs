@@ -192,7 +192,7 @@ usage: rustudio [FILE] [--demo] [--play] [--screenshot OUT.png] [--self-test OUT
   --play               start Play (F5) right after loading
   --team-create U P    join the live Team Create server for universe U, place P
   --read-only          with --team-create, join in Read-Only safe mode (no outgoing edits)
-  --no-ui              no rustudio UI: the window (exactly --window WxH) shows the
+  --no-ui              no PiStudio UI: the window (exactly --window WxH) shows the
                        3D view alone, no menus, ribbon, Explorer, Properties,
                        Output or status bar (none of them is built). Without
                        --play: the place in Edit state through the edit camera
@@ -210,7 +210,7 @@ usage: rustudio [FILE] [--demo] [--play] [--screenshot OUT.png] [--self-test OUT
   --play-host IP:PORT --play-invite FILE
                        host a private network Play session and create a new invite
   --play-connect IP:PORT --play-invite FILE
-                       join a trusted Rustudio host with its private invite
+                       join a trusted PiStudio host with its private invite
   --play-only          --no-ui --play
   --playtest-only P    open place P straight into Play Solo in one window with
                        only the game view (no editor UI); the run ends on Leave
@@ -262,7 +262,7 @@ usage: rustudio [FILE] [--demo] [--play] [--screenshot OUT.png] [--self-test OUT
   --plugins-dir DIR    load every plugin file in DIR, in Studio's order (.lua, .luau,
                        .rbxm, .rbxmx, each by name)
   --no-plugins         no plugin loads at all (also RUSTUDIO_NO_PLUGINS=1)
-  --addon DIR          load a RusTudio addon directory for this run (repeatable)
+  --addon DIR          load a PiStudio addon directory for this run (repeatable)
   --with-addons        load installed user addons even in harness/deterministic runs
   --no-addons          disable user addons (safe mode; also RUSTUDIO_NO_ADDONS=1)
   --bench-vsync        keep the interactive presentation mode with --bench
@@ -338,9 +338,9 @@ tools (no window; each exits when done):
   --script PLACE PATTERN  print the scripts whose full name contains PATTERN
   --fetch-assets DIR ID…  download public assets by id into DIR
   --install-studio-content  download Studio's built-in content from Roblox's CDN
-  --list-plugins [--json]   the local and installed plugins rustudio would load
+  --list-plugins [--json]   the local and installed plugins PiStudio would load
   --install-plugin ID       Get (free) + download a Creator Store plugin; --update-plugin ID
-  --uninstall-plugin ID     remove an installed plugin from rustudio
+  --uninstall-plugin ID     remove an installed plugin from PiStudio
   --enable-plugin ID / --disable-plugin ID   (cloud_<n>, user_<file>, asset id or file name)
   --sync-plugins            read your installed plugins from Roblox
   --import-studio-plugins [N]  list Studio installs / copy install N's plugins in
@@ -645,7 +645,7 @@ pub fn run() -> eframe::Result<()> {
         std::env::consts::ARCH,
     );
     log::info!(
-        "Rustudio {} ({}) on {}/{}",
+        "PiStudio {} ({}) on {}/{}",
         env!("CARGO_PKG_VERSION"),
         option_env!("RUSTUDIO_GIT_SHA")
             .or(option_env!("RUSTUDIO_GIT"))
