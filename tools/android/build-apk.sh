@@ -191,12 +191,13 @@ mkdir -p \
     "$STAGE/res/mipmap-xhdpi" \
     "$STAGE/res/mipmap-xxhdpi" \
     "$STAGE/res/mipmap-xxxhdpi"
-mkdir -p "$STAGE/res/xml"\npython3 "$ROOT/tools/android/generate-pistudio-icons.py" "$OUT/pistudio-icons"
+mkdir -p "$STAGE/res/xml"
+python3 "$ROOT/tools/android/generate-pistudio-icons.py" "$OUT/pistudio-icons"
 cp "$ROOT/tools/android/data_extraction_rules.xml" "$STAGE/res/xml/"
 cp "$OUT/pistudio-icons/pistudio-48.png"  "$STAGE/res/mipmap-mdpi/ic_launcher.png"
 cp "$OUT/pistudio-icons/pistudio-64.png"  "$STAGE/res/mipmap-hdpi/ic_launcher.png"
 cp "$OUT/pistudio-icons/pistudio-128.png" "$STAGE/res/mipmap-xhdpi/ic_launcher.png"
-cp "$ROOT/assets/icons/rustudio-128.png" "$STAGE/res/mipmap-xxhdpi/ic_launcher.png"
+cp "$OUT/pistudio-icons/pistudio-128.png" "$STAGE/res/mipmap-xxhdpi/ic_launcher.png"
 cp "$OUT/pistudio-icons/pistudio-256.png" "$STAGE/res/mipmap-xxxhdpi/ic_launcher.png"
 
 # 4. Stage bundled runtime resources (extracted on launch by RustudioActivity).
