@@ -561,7 +561,7 @@ pub enum PendingAction {
     /// File > Close Place: back to the Start Page.
     Close,
     Quit,
-    /// File > Restart rustudio: a fresh process on the same place.
+    /// File > Restart PiStudio: a fresh process on the same place.
     Restart,
     /// Recover a crash-saved local Auto-Recovery file.
     RecoverAutoSave(Box<crate::autosave::RecoveryEntry>),
@@ -4424,7 +4424,7 @@ impl Editor {
         }
     }
 
-    /// Starts a new rustudio on what's open now (the live Team Create
+    /// Starts a new PiStudio on what's open now (the live Team Create
     /// session, the file or project folder, or a Roblox place's local copy)
     /// and exits this one.
     fn restart(&mut self) {
@@ -7732,7 +7732,7 @@ impl RustudioApp {
     /// - New clients open popped out into their own OS window by default on
     ///   desktop (or docked as a center tab on WASM / touch / embedded backends).
     /// - Users can dock them as tabs, split them, float them in-window, or pop
-    ///   them back out using Rustudio's standard tab/window controls.
+    ///   them back out using PiStudio's standard tab/window controls.
     /// - Disconnected or hidden clients are removed cleanly from main and popped docks.
     fn sync_play_client_tabs(&mut self, ctx: &egui::Context) {
         if !self.ed.game.is_multi_window() {
@@ -10811,7 +10811,7 @@ mod dock_tabs_tests {
             s.focused_client = Some(0);
         }
 
-        // Simulate OS focus leaving all Rustudio windows (e.g. OS screenshot overlay).
+        // Simulate OS focus leaving all PiStudio windows (e.g. OS screenshot overlay).
         ctx.begin_pass(egui::RawInput { focused: false, ..Default::default() });
         app.ed.ui.play_client_popped_focused = None;
         app.ed.ui.play_client_main_drawn = vec![0];
