@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds a signed Android APK for Rustudio using the Android SDK/NDK directly
+# Builds a signed Android APK for PiStudio using the Android SDK/NDK directly
 # (no Gradle required).
 
 #   tools/android/build-apk.sh                 # arm64-v8a release APK (real devices)
@@ -9,7 +9,7 @@
 #   tools/android/build-apk.sh --profile agent # faster incremental build profile
 #   tools/android/build-apk.sh --release       # force release-android LTO profile
 
-# Output: target/android/rustudio-<version>-<abi>.apk
+# Output: target/android/PiStudio-<version>-<abi>.apk
 set -euo pipefail
 
 cd "$(dirname "$0")/../.."
@@ -192,12 +192,13 @@ mkdir -p \
     "$STAGE/res/mipmap-xxhdpi" \
     "$STAGE/res/mipmap-xxxhdpi"
 mkdir -p "$STAGE/res/xml"
+python3 "$ROOT/tools/android/generate-pistudio-icons.py" "$OUT/pistudio-icons"
 cp "$ROOT/tools/android/data_extraction_rules.xml" "$STAGE/res/xml/"
-cp "$ROOT/assets/icons/rustudio-48.png"  "$STAGE/res/mipmap-mdpi/ic_launcher.png"
-cp "$ROOT/assets/icons/rustudio-64.png"  "$STAGE/res/mipmap-hdpi/ic_launcher.png"
-cp "$ROOT/assets/icons/rustudio-128.png" "$STAGE/res/mipmap-xhdpi/ic_launcher.png"
-cp "$ROOT/assets/icons/rustudio-128.png" "$STAGE/res/mipmap-xxhdpi/ic_launcher.png"
-cp "$ROOT/assets/icons/rustudio-256.png" "$STAGE/res/mipmap-xxxhdpi/ic_launcher.png"
+cp "$OUT/pistudio-icons/pistudio-48.png"  "$STAGE/res/mipmap-mdpi/ic_launcher.png"
+cp "$OUT/pistudio-icons/pistudio-64.png"  "$STAGE/res/mipmap-hdpi/ic_launcher.png"
+cp "$OUT/pistudio-icons/pistudio-128.png" "$STAGE/res/mipmap-xhdpi/ic_launcher.png"
+cp "$OUT/pistudio-icons/pistudio-128.png" "$STAGE/res/mipmap-xxhdpi/ic_launcher.png"
+cp "$OUT/pistudio-icons/pistudio-256.png" "$STAGE/res/mipmap-xxxhdpi/ic_launcher.png"
 
 # 4. Stage bundled runtime resources (extracted on launch by RustudioActivity).
 cp "$ROOT/api-dump.json" "$STAGE/assets/resources/api-dump.json"
@@ -266,10 +267,10 @@ if [ ! -f "$KEYSTORE" ]; then
         -keyalg RSA \
         -keysize 2048 \
         -validity 10000 \
-        -dname "CN=Rustudio Debug,O=Rustudio,C=US" >/dev/null 2>&1
+        -dname "CN=PiStudio Debug,O=PiStudio,C=US" >/dev/null 2>&1
 fi
 
-FINAL_APK="$OUT/rustudio-${VERSION}-${OUT_SUFFIX}.apk"
+FINAL_APK="$OUT/PiStudio-${VERSION}-${OUT_SUFFIX}.apk"
 "$BUILD_TOOLS/apksigner" sign \
     --ks "$KEYSTORE" \
     --ks-pass "pass:$KS_PASS" \

@@ -1,4 +1,4 @@
-# Developing rustudio
+# Developing PiStudio
 
 ## Viewport Fullscreen (desktop)
 
@@ -243,11 +243,11 @@ The worker caches the last checked script and discards results for obsolete
 edits. It uses the API dump for class inheritance, primitive properties and
 class results. Literal class names in `Instance.new`, `GetService` and `IsA`
 participate in Luau inference. Method parameters and unmodeled datatypes
-remain permissive. Luau checks one document at a time. Rustudio still handles
+remain permissive. Luau checks one document at a time. PiStudio still handles
 ModuleScript exports, Explorer paths, plugins and API documentation.
 WebAssembly uses the local editor analysis only.
 
-On native builds, **Studio Settings → rustudio → Script Editor → Advanced
+On native builds, **Studio Settings → PiStudio → Script Editor → Advanced
 Luau analysis** controls the worker. It defaults to on. Set
 `RUSTUDIO_LUAU_ANALYSIS=off` to force local analysis for a run. Closing a
 script tab drops its buffer and retires the worker after its current query.

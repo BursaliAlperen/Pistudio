@@ -1,37 +1,23 @@
-//! Rustudio logo, bundled primitive artwork, and Tabler class glyphs.
+//! PiStudio app mark, bundled primitive artwork, and Tabler class glyphs.
 
 use egui::{Painter, Rect, Sense, Vec2};
 
-/// The same embedded artwork is used in the chrome and native window icon.
-const LOGO_PNG: &[u8] = include_bytes!("../assets/icons/rustudio-256.png");
-/// Compact 64x64 December logo variant (~8 KB) used for the corner logo and window icon.
-const CHRISTMAS_LOGO_PNG: &[u8] = include_bytes!("../assets/icons/rustudio-christmas-64.png");
-
-/// Recolor the regular app icon for the menu. Preserve its silhouette and
-/// use the original shading as opacity so the eyes and tile edges stay visible.
 pub fn paint_menu_logo(p: &Painter, badge: Rect) {
     let r = Rect::from_center_size(badge.center(), Vec2::splat(20.0));
-    let tint = if rustudio_engine::theme::is_dark() {
-        egui::Color32::WHITE
-    } else {
-        rustudio_engine::theme::text()
-    };
-    paint_logo_texture(p, r, "rustudio-menu-logo", tint, || {
-        let mut icon = image::load_from_memory(LOGO_PNG).expect("embedded Rustudio icon").to_rgba8();
-        for pixel in icon.pixels_mut() {
-            let [r, g, b, a] = pixel.0;
-            let value = r.max(g).max(b);
-            pixel.0 = [255, 255, 255, ((a as u16 * value as u16) / 255) as u8];
-        }
-        image::imageops::resize(&icon, 64, 64, image::imageops::FilterType::Lanczos3).into_raw()
-    });
+    paint_logo_texture(p, r, "pistudio-menu-logo", egui::Color32::WHITE, || logo_rgba(64));
 }
 
 pub fn paint_logo(p: &Painter, r: Rect) {
-    paint_logo_texture(p, r, "rustudio-app-icon", egui::Color32::WHITE, || logo_rgba(64));
+    paint_logo_texture(p, r, "pistudio-app-icon", egui::Color32::WHITE, || logo_rgba(64));
 }
 
-fn paint_logo_texture(p: &Painter, r: Rect, name: &'static str, tint: egui::Color32, rgba: impl FnOnce() -> Vec<u8>) {
+fn paint_logo_texture(
+    p: &Painter,
+    r: Rect,
+    name: &'static str,
+    tint: egui::Color32,
+    rgba: impl FnOnce() -> Vec<u8>,
+) {
     let id = egui::Id::new(name);
     let texture = p
         .ctx()
@@ -39,11 +25,8 @@ fn paint_logo_texture(p: &Painter, r: Rect, name: &'static str, tint: egui::Colo
         .unwrap_or_else(|| {
             let rgba = rgba();
             let image = egui::ColorImage::from_rgba_unmultiplied([64, 64], &rgba);
-            let texture =
-                p.ctx()
-                    .load_texture(name, image, egui::TextureOptions::LINEAR);
-            p.ctx()
-                .data_mut(|data| data.insert_temp(id, texture.clone()));
+            let texture = p.ctx().load_texture(name, image, egui::TextureOptions::LINEAR);
+            p.ctx().data_mut(|data| data.insert_temp(id, texture.clone()));
             texture
         });
     p.image(
@@ -69,16 +52,59 @@ pub fn logo(ui: &mut egui::Ui, size: f32) {
     }
 }
 
-/// RGBA pixels of the logo for the window icon.
-pub fn logo_rgba(size: u32) -> Vec<u8> {
-    let bytes = if crate::christmas::is_active() { CHRISTMAS_LOGO_PNG } else { LOGO_PNG };
-    let image = image::load_from_memory(bytes)
-        .expect("embedded Rustudio icon must be a valid PNG")
-        .to_rgba8();
-    if image.width() == size && image.height() == size {
-        return image.into_raw();
+fn inside_polygon(x: f32, y: f32, points: &[(f32, f32)]) -> bool {
+    let mut inside = false;
+    let mut j = points.len() - 1;
+    for i in 0..points.len() {
+        let (xi, yi) = points[i];
+        let (xj, yj) = points[j];
+        if ((yi > y) != (yj > y)) && x < (xj - xi) * (y - yi) / (yj - yi) + xi {
+            inside = !inside;
+        }
+        j = i;
     }
-    image::imageops::resize(&image, size, size, image::imageops::FilterType::Lanczos3).into_raw()
+    inside
+}
+
+/// RGBA pixels of the PiStudio mark for the editor chrome and native window icon.
+pub fn logo_rgba(size: u32) -> Vec<u8> {
+    let size = size.max(1);
+    let high = size.saturating_mul(4);
+    let outer = [
+        (0.25, 0.20), (0.60, 0.20), (0.75, 0.27), (0.80, 0.39),
+        (0.77, 0.48), (0.69, 0.55), (0.43, 0.55), (0.43, 0.81), (0.25, 0.81),
+    ];
+    let hole = [
+        (0.43, 0.32), (0.59, 0.32), (0.65, 0.36),
+        (0.65, 0.41), (0.59, 0.45), (0.43, 0.45),
+    ];
+    let icon = image::RgbaImage::from_fn(high, high, |px, py| {
+        let x = (px as f32 + 0.5) / high as f32;
+        let y = (py as f32 + 0.5) / high as f32;
+        let cx = x.clamp(0.20, 0.80);
+        let cy = y.clamp(0.20, 0.80);
+        if (x - cx).powi(2) + (y - cy).powi(2) > 0.20f32.powi(2) {
+            return image::Rgba([0, 0, 0, 0]);
+        }
+        let t = (x + y) * 0.5;
+        let mut color = [
+            (32.0 - 16.0 * t) as u8,
+            (43.0 - 18.0 * t) as u8,
+            (82.0 - 34.0 * t) as u8,
+            255,
+        ];
+        if inside_polygon(x, y, &outer) {
+            color = [74, 190, 255, 255];
+            if inside_polygon(x, y, &hole) {
+                color = [20, 27, 52, 255];
+            }
+        }
+        if (x - 0.77).powi(2) + (y - 0.22).powi(2) < 0.045f32.powi(2) {
+            color = [255, 180, 84, 255];
+        }
+        image::Rgba(color)
+    });
+    image::imageops::resize(&icon, size, size, image::imageops::FilterType::Lanczos3).into_raw()
 }
 
 /// Monotonic visual revision bumped when the active Icon Pack changes.

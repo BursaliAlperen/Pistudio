@@ -156,38 +156,6 @@ jobs:
           name: rustudio-linux-aarch64
           path: dist/*.tar.gz
 
-  # Unsigned sideloadable iOS .ipa (aarch64-apple-ios); built once on main
-  # pushes so iOS regressions are caught before tagging, and reused by v* tags.
-  ios-release:
-    if: github.event_name == 'push' && !startsWith(github.ref, 'refs/tags/')
-    timeout-minutes: 45
-    runs-on: macos-latest
-    steps:
-      - uses: actions/checkout@v5
-      - uses: ./.github/actions/rust
-        with:
-          targets: aarch64-apple-ios
-      - name: Install XcodeGen
-        run: brew install xcodegen
-      - name: Build iOS .ipa
-        env:
-          IOS_BUILD_NUMBER: ${{ github.run_number }}
-        run: tools/ios/bundle.sh
-      - name: Verify iOS bundle
-        run: |
-          IPA=$(ls target/ios/rustudio-*-ios.ipa | head -n 1)
-          test -f "$IPA"
-          unzip -l "$IPA" | grep -q 'Payload/Rustudio.app/Rustudio'
-          unzip -l "$IPA" | grep -q 'Payload/Rustudio.app/api-dump.json'
-          unzip -l "$IPA" | grep -q 'Payload/Rustudio.app/Info.plist'
-          PLIST=$(unzip -p "$IPA" Payload/Rustudio.app/Info.plist | plutil -p -)
-          echo "$PLIST" | grep -q 'UILaunchStoryboardName'
-          echo "$PLIST" | grep -q 'UIFileSharingEnabled'
-      - uses: actions/upload-artifact@v4
-        with:
-          name: rustudio-ios-ipa
-          path: target/ios/rustudio-*-ios.ipa
-
   # Signed Android APKs (arm64-v8a, armeabi-v7a, x86_64); built once on main
   # pushes in parallel and reused by v* tag releases. Uses the repo signing
   # keystore secrets when configured so Android installs upgrade in place.
@@ -243,7 +211,7 @@ jobs:
           tools/android/build-apk.sh ${{ matrix.flag }}
       - name: Verify APK contents & signature
         run: |
-          APK=$(ls target/android/rustudio-*-${{ matrix.abi }}.apk | head -n 1)
+          APK=$(ls target/android/PiStudio-*-${{ matrix.abi }}.apk | head -n 1)
           test -f "$APK"
           unzip -l "$APK" | grep -q 'classes.dex'
           unzip -l "$APK" | grep -q 'assets/resources/api-dump.json'
@@ -252,8 +220,8 @@ jobs:
           "$SDK/build-tools/35.0.0/apksigner" verify "$APK"
       - uses: actions/upload-artifact@v4
         with:
-          name: rustudio-android-${{ matrix.abi }}
-          path: target/android/rustudio-*-${{ matrix.abi }}.apk
+          name: PiStudio-android-${{ matrix.abi }}
+          path: target/android/PiStudio-*-${{ matrix.abi }}.apk
 
   windows-release:
     if: github.event_name == 'push' && !startsWith(github.ref, 'refs/tags/')
@@ -309,7 +277,7 @@ jobs:
         run: |
           sudo apt-get update && sudo apt-get install -y brotli
           curl -fsSL https://github.com/trunk-rs/trunk/releases/download/v0.22.2/trunk-x86_64-unknown-linux-gnu.tar.gz | tar -xz -C /usr/local/bin
-      - name: Build Rustudio Web (wasm32)
+      - name: Build PiStudio Web (wasm32)
         run: WASI_SDK_PATH="$HOME/.local/wasi-sdk" trunk build --release
       - name: Package rustudio-web.tar.gz
         run: tools/web/package.sh dist dist/rustudio-web.tar.gz
@@ -342,7 +310,7 @@ jobs:
           fi
           echo "Reusing verified release artifacts from main CI run $RUN_ID ($GITHUB_SHA)"
           mkdir -p stage dist
-          for art in rustudio-macos-universal rustudio-linux-x86_64 rustudio-linux-aarch64 rustudio-windows-x64 rustudio-web rustudio-ios-ipa rustudio-android-arm64-v8a rustudio-android-armeabi-v7a rustudio-android-x86_64; do
+          for art in rustudio-macos-universal rustudio-linux-x86_64 rustudio-linux-aarch64 rustudio-windows-x64 rustudio-web PiStudio-android-arm64-v8a PiStudio-android-armeabi-v7a PiStudio-android-x86_64; do
             gh run download "$RUN_ID" -n "$art" -D "stage/$art"
           done
           find stage -mindepth 2 -type f -exec mv -t dist/ {} +
