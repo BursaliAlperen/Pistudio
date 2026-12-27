@@ -59,7 +59,7 @@ pub fn scan_document(doc: &Document, max_script_paths: usize) -> ProjectScanSumm
         };
 
         result.total_instances += 1;
-        *result.class_counts.entry(instance.class.to_string()).or_insert(0) += 1;
+        *result.class_counts.entry(instance.class.as_str().to_owned()).or_insert(0) += 1;
 
         if is_a(instance.class.as_str(), "LuaSourceContainer") {
             result.script_count += 1;
