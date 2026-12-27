@@ -1,4 +1,4 @@
-# Rustudio Web — Architecture & Milestone Roadmap
+# PiStudio Web — Architecture & Milestone Roadmap
 
 > Fork of [`rippelz/rustudio`](https://github.com/rippelz/rustudio) targeting the browser via **Rust → WebAssembly (`wasm32-unknown-unknown`) + WebGPU / WebGL2 + `eframe`/`egui`**, with an optional lightweight backend proxy for Roblox APIs and CORS-restricted assets.
 
@@ -101,7 +101,7 @@ Planned new workspace crate/folder structure (additive, preserving desktop build
 
 - [x] Gate desktop-only editor modules (`mcp`, `control`, `hypr`, `file_sync`, `project_sync`/`notify`, `update`, `selftest` CLI, `native_loop`) behind `#[cfg(not(target_arch = "wasm32"))]`.
 - [x] Port `src/file_dialog.rs` to byte-based async browser open/save (`rfd::AsyncFileDialog` + drag-and-drop + `<a download>` save).
-- [x] Docked Studio workspace (`egui_dock`): exact 1:1 `RustudioApp` with Menu Bar, Top Row, 6-tab Ribbon, Viewport, Explorer, Properties (with embedded gzipped `api-dump.json`), Output, Studio Settings, Animation Editor, and MicroProfiler.
+- [x] Docked Studio workspace (`egui_dock`): exact 1:1 `PiStudioApp` with Menu Bar, Top Row, 6-tab Ribbon, Viewport, Explorer, Properties (with embedded gzipped `api-dump.json`), Output, Studio Settings, Animation Editor, and MicroProfiler.
 - [x] Full editing tools: Select / Move / Scale / Rotate / Transform gizmos, surface dragging, box selection, snapping, Undo / Redo, Copy / Cut / Paste / Duplicate, Group / Ungroup, Insert Object.
 - [x] Script Editor tabs with Luau syntax highlighting (read/edit script sources; syntax errors wired in M3).
 - [x] Terrain Editor brushes & generator in Edit mode.
